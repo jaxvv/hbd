@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Villa Mareta!</title>
+    <style>
+        /* CSS: Desain Tampilan */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0 0 50px 0;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe6e6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: auto;
+            text-align: center;
+            color: #444;
+        }
+
+        /* Container Utama */
+        .container {
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        /* Halaman Cover */
+        #cover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffe6e6;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .btn-buka {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            transition: transform 0.3s;
+            animation: pulse 1.5s infinite;
+        }
+
+        .btn-buka:hover {
+            transform: scale(1.1);
+        }
+
+        /* Halaman Konten (Main & Memory) */
+        .page {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease;
+            position: relative;
+        }
+
+        /* Halaman Utama */
+        #page-main {
+            display: none; /* Hidden by default */
+        }
+
+        /* Halaman Kenangan */
+        #page-memory {
+            display: none; /* Hidden by default */
+        }
+
+        /* Foto Utama */
+        .main-photo {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #ff4d6d;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .main-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Galeri Kenangan (Polaroid Style) */
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 30px 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+            transition: transform 0.3s;
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg);
+            z-index: 5;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .polaroid p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: #ff4d6d;
+            margin-top: 10px;
+        }
+
+        /* Teks & Tombol */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-next {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn-next:hover {
+            background-color: #d63353;
+        }
+
+        /* Animasi */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hati Background */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            opacity: 0.6;
+            animation: float 6s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .btn-buka, .btn-next {
+                font-size: 1rem;
+                padding: 12px 30px;
+            }
+            .main-photo {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio (Ganti src dengan file lagu kamu) -->
+    <audio id="musik" loop>
+        <source src="c:\Users\HYPE AMD\Music\birthday.mp3.mpeg" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- Halaman 1: Cover -->
+        <div id="cover">
+            <h2 style="color: #ff4d6d; margin-bottom: 20px;">Ada pesan buat kamu...</h2>
+            <button class="btn-buka" onclick="bukaKartu()">Buka Sekarang ❤️</button>
+        </div>
+
+        <!-- Halaman 2: Ucapan Utama -->
+        <div id="page-main" class="page">
+            <div class="main-photo">
+                <!-- GANTI FOTO UTAMA DI SINI -->
+                <img src="c:\Users\HYPE AMD\OneDrive\Pictures\fotoutama.jpg.jpeg" alt="Foto Cantikmu">
+            </div>
+            <h1>Selamat Ulang Tahun!</h1>
+            <p>
+                Villa Maretta,
+selamat ulang tahun ya. Semoga di umur yang baru ini kamu selalu diberi kesehatan, kebahagiaan, dan semua hal baik yang kamu harapkan bisa tercapai satu per satu.<br>
+                Semoga panjang umur, sehat selalu, dan makin cantik.<br>
+                Terima kasih sudah mau mengenal aku. Semoga kamu tetap jadi pribadi yang kuat, sabar, dan tetap jadi Villa yang aku kenal selama ini.
+
+Aku juga berharap ke depan kita bisa terus saling dukung, saling jaga, dan melewati banyak hal bersama. Nikmati hari ulang tahunmu hari ini, semoga harimu menyenangkan.
+
+Sekali lagi, selamat ulang tahun Villa Maretta. Semoga tahun ini membawa banyak cerita baik buat kamu 🎂✨
+            </p>
+            <button class="btn-next" onclick="lihatKenangan()">09 03 2009 📸</button>
+        </div>
+
+        <!-- Halaman 3: Galeri Kenangan -->
+        <div id="page-memory" class="page">
+            <h1>About you</h1>
+            <p>Ini kamu atau kita sebut aja princess tempel hahahaha, oke oke disini ada beberapa foto tentang mu</p>
+            
+            <div class="gallery">
+                <!-- Foto 1 -->
+                <div class="polaroid">
+                    <img src="c:\Users\HYPE AMD\OneDrive\Pictures\foto1.jpg.jpeg" alt="Kenangan 1">
+                    <p>Entah apa yang u cemberutin tapi its okey kadang judes kadang happy hahahaa</p>
+                </div>
+                <!-- Foto 2 -->
+                <div class="polaroid">
+                    <img src="c:\Users\HYPE AMD\OneDrive\Pictures\foto2.jpg.jpeg" alt="Kenangan 2">
+                    <p>Sekolah yang bener kid bentar lagi u bakalan pkl semoga lancar yhh</p>
+                </div>
+                <!-- Foto 3 -->
+                <div class="polaroid">
+                    <img src="c:\Users\HYPE AMD\OneDrive\Pictures\foto3.jpg.jpeg" alt="Kenangan 3">
+                    <p>semoga u bisa keliling keluar provinsi lagi siapa tau dari aceh sampe papua hahaha, btw langitnya pas berkat u</p>
+                </div>
+                <!-- Foto 4 -->
+                <div class="polaroid">
+                    <img src="c:\Users\HYPE AMD\OneDrive\Pictures\foto5.jpg.jpeg" alt="Kenangan 4">
+                    <p>Anjay baddie plenger nih genggg</p>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 30px; color: #ff4d6d;">thank you for being close to you hahaha</h2>
+            <p style="font-size: 0.8rem; margin-top: 10px;">Dibuat oleh JavDevelopment</p>
+        </div>
+    </div>
+
+    <script>
+        // JAVASCRIPT: Logika Navigasi
+        function bukaKartu() {
+            // Animasi Cover
+            const cover = document.getElementById('cover');
+            cover.style.transform = 'translateY(-100%)';
+            
+            // Tampilkan Halaman Utama
+            setTimeout(() => {
+                document.getElementById('page-main').style.display = 'block';
+                
+                // Putar Musik
+                var audio = document.getElementById("musik");
+                audio.volume = 0.5; 
+                audio.play();
+                
+                // Mulai animasi hati
+                createHearts();
+            }, 800);
+        }
+
+        function lihatKenangan() {
+            // Sembunyikan Halaman Utama
+            document.getElementById('page-main').style.display = 'none';
+            
+            // Tampilkan Halaman Kenangan
+            const memoryPage = document.getElementById('page-memory');
+            memoryPage.style.display = 'block';
+            memoryPage.style.animation = 'fadeIn 1s ease';
+        }
+
+        // Fungsi Membuat Hati Melayang
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+                
+                document.body.appendChild(heart);
+
+                // Hapus hati setelah animasi selesai
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
